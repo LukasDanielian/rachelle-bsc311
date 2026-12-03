@@ -206,6 +206,20 @@ function refs(q) {
     "</div>"
   );
 }
+function questionFigures(q) {
+  return (q.figures || [])
+    .map(({ src, alt, page, width, height }) => {
+      const file = esc(src);
+      const source = "Lecture " + q.lecture + " · slide " + page;
+      return `<figure class="question-figure">
+        <img src="${file}" alt="${esc(alt)}" width="${width}" height="${height}">
+        <figcaption><span>${source}</span>
+          <a href="${file}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge figure from ${source}">Enlarge figure</a>
+        </figcaption>
+      </figure>`;
+    })
+    .join("");
+}
 function button(action, text, cls = "quiet", attrs = "") {
   return (
     '<button class="' +
@@ -309,6 +323,7 @@ function questionCard(q, s) {
     '</span></div><h2 class="qtitle" id="question-title">' +
     esc(q.prompt) +
     "</h2>" +
+    questionFigures(q) +
     choices +
     result +
     self +
@@ -803,7 +818,7 @@ try {
       "",
       location.pathname + location.search + "#practice",
     );
-  const r = await fetch("questions.json");
+  const r = await fetch("questions.json?v=figures-1");
   if (!r.ok) throw Error("Question bank unavailable");
   questions = await r.json();
   lookup = new Map(questions.map((q) => [q.id, q]));
