@@ -1,0 +1,29 @@
+:root {
+  --ink: #152f42;
+  --muted: #496276;
+  --pale: #f0f7fc;
+  --blush: #e4f1fa;
+  --line: #cfdfeb;
+  --rose: #23618c;
+  --dark: #19496d;
+}
+body { background: #f7fbfe; }
+.hero { background: #deeffb; border-color: #c7deee; }
+.hero p { color: var(--muted); }
+.micro { background: #215f85; }
+.micro figcaption { background: #14394fdf; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, .option:has(input:focus-visible) {
+  outline-color: #2875a4;
+}
+.option { border-color: #d6e3ec; }
+.option:hover { border-color: #78a6c5; }
+.option:has(input:checked):not(.wrong, .right) { background: #eaf5fc; }
+.letter, .quiet, .btn-link, .panel select, .filter select,
+.search, .code, .written { border-color: #bfd2df; }
+.track { background: #e5f0f8; }
+.track i { background: #4780a8; }
+.metric { background: #e7f3fc; border-color: #c6deed; }
+dialog { box-shadow: 0 16px 70px #123a532b; }
+dialog::backdrop { background: #0e2b3e55; }
+#notice:not(:empty) { background: #223f52; }

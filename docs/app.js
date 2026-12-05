@@ -1,3 +1,4 @@
+import { course } from "./course.js";
 import {
   records,
   getValue,
@@ -8,43 +9,11 @@ import {
   pair,
   sync,
   syncLabel,
-} from "./progress.js";
+} from "./progress.js?v=courses-1";
 const main = document.querySelector("main"),
   modal = document.querySelector("#pair"),
   notice = document.querySelector("#notice");
-const lectures = {
-  23: [
-    "Antimicrobial resistance",
-    "Public health, antibiotic discovery, and phage therapy",
-  ],
-  24: [
-    "Metal respiration",
-    "Electron acceptors and electron transfer in Shewanella",
-  ],
-  25: [
-    "Oxygenic phototrophs",
-    "Cyanobacteria, photosynthesis, and cell differentiation",
-  ],
-  26: [
-    "Anoxygenic phototrophs",
-    "Purple bacteria, green bacteria, and heliobacteria",
-  ],
-  27: ["Sulfur reduction", "Dissimilative sulfate and sulfur reducers"],
-  28: ["Sulfide oxidation", "Sulfur oxidizers and microbial partnerships"],
-  29: [
-    "The nitrogen cycle",
-    "Nitrogen transformations and the microbes behind them",
-  ],
-  30: [
-    "Predators and chemotrophs",
-    "Bacterial predation, iron oxidation, and methylotrophy",
-  ],
-  31: ["Bacterial form", "Spiral, budding, stalked, and sheathed bacteria"],
-  32: [
-    "Bacterial phylogeny",
-    "Proteobacteria, Firmicutes, Tenericutes, and Actinobacteria",
-  ],
-};
+const lectures = course.lectures;
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -198,7 +167,7 @@ function refs(q) {
           p +
           '">Lecture ' +
           q.lecture +
-          " · slide " +
+          " · " + course.sourceUnit + " " +
           p +
           "</a>",
       )
@@ -210,7 +179,7 @@ function questionFigures(q) {
   return (q.figures || [])
     .map(({ src, alt, page, width, height }) => {
       const file = esc(src);
-      const source = "Lecture " + q.lecture + " · slide " + page;
+      const source = "Lecture " + q.lecture + " · " + course.sourceUnit + " " + page;
       return `<figure class="question-figure">
         <img src="${file}" alt="${esc(alt)}" width="${width}" height="${height}">
         <figcaption><span>${source}</span>
@@ -234,7 +203,7 @@ function button(action, text, cls = "quiet", attrs = "") {
   );
 }
 function citeHero() {
-  return '<section class="hero"><div class="intro"><div class="eyebrow">BSC 311 · University of Alabama</div><h1>Microbiology II</h1><p>Final exam practice · Lectures 23–32</p></div><figure class="micro"><img src="cyanobacteria.webp" alt="Filamentous cyanobacteria under fluorescence microscopy"><figcaption>Lecture 25 · Cyanobacteria</figcaption></figure></section>';
+  return `<section class="hero"><div class="intro"><div class="eyebrow">${esc(course.heroLabel)}</div><h1>${esc(course.title)}</h1><p>${esc(course.heroSubtitle)}</p></div><figure class="micro"><img src="${esc(course.image)}" alt="${esc(course.imageAlt)}"><figcaption>${esc(course.imageCaption)}</figcaption></figure></section>`;
 }
 function questionCard(q, s) {
   if (!q)
@@ -417,9 +386,9 @@ function head(label, title, desc) {
 function bank() {
   main.innerHTML =
     head(
-      "BSC 311",
+      course.courseLabel,
       "Question bank",
-      countLabel(questions.length, "question") + " across ten lectures.",
+      countLabel(questions.length, "question") + " across " + byLecture.length + " lectures.",
     ) +
     '<div class="filter"><label>Search questions<input id="search" class="search" type="search" value="' +
     esc(search) +
@@ -506,8 +475,8 @@ function slides() {
   main.innerHTML =
     head(
       "Reference library",
-      "Lecture slides",
-      "Open a lecture PDF or practice its questions.",
+      course.libraryTitle,
+      course.libraryDescription,
     ) +
     '<div class="deckgrid">' +
     byLecture
@@ -521,7 +490,7 @@ function slides() {
           esc(desc) +
           '</p><div class="row"><a class="btn-link" href="slides/lecture-' +
           n +
-          '.pdf" target="_blank" rel="noopener noreferrer">Open slides</a>' +
+          '.pdf" target="_blank" rel="noopener noreferrer">' + esc(course.deckLink) + '</a>' +
           button(
             "lecture",
             "Practice " +
@@ -531,9 +500,7 @@ function slides() {
             'data-lecture="' + n + '"',
           ) +
           "</div>" +
-          (n === "23"
-            ? '<p class="hint">The file is labeled 23. Its title slide reads “Lecture 22.”</p>'
-            : "") +
+          (course.notes?.[n] ? '<p class="hint">' + esc(course.notes[n]) + "</p>" : "") +
           "</article>",
       )
       .join("") +
@@ -551,7 +518,7 @@ function progress() {
       "Study record",
       "Your progress",
       connected()
-        ? "Rachelle’s private study profile."
+        ? course.owner + "’s private study profile."
         : "Connect your private study link to save across devices.",
     ) +
     '<div class="metrics">' +

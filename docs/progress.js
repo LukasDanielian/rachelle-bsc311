@@ -1,5 +1,6 @@
-const base = "https://bsc311-study-sync.lukedanielian143516.chatgpt.site/api/";
-const root = "rachelle.bsc311.v1.";
+import { course } from "./course.js";
+const base = "https://bsc311-study-sync.lukedanielian143516.chatgpt.site" + course.apiPath;
+const root = course.storageKey;
 let pass = localStorage.getItem(root + "pass") || "";
 const scope = (token) =>
   root + (token ? "profile." + token.slice(-12) + "." : "guest.");
